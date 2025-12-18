@@ -62,6 +62,16 @@ foreach (Buslinie b in bFromFile.Buslinien)
         Console.WriteLine(h.Zeit);
     }
 }
+
+Haltestelle h1 = new Haltestelle("Matzleinsdorferplatz","07:00");
+Haltestelle h2 = new Haltestelle("Liesing","07:01");
+Haltestelle h3 = new Haltestelle("Kaltenleutgeben am Brand","07:02");
+Haltestelle h4 = new Haltestelle("Stephansplatz","07:03");
+
+Haltestelle[] hs1 = new []{h3, h2};
+Haltestelle[] hs2 = new []{h1, h4};
+
+Buslinie bl1 = new Buslinie("255","Herr Huber",hs1);
 //Console.WriteLine($"Linie {}, Fahrer: {bFromFile.Fahrer}");
 
 /*
