@@ -1,0 +1,9 @@
+{
+    "name": "Susi",
+    "Alter": 40,
+    "Hobbys": [
+        "Schwimmen",
+        "Kochen"
+    ],
+    "Student": true
+}
