@@ -2,14 +2,9 @@
 
 public class Buslinie
 {
-    int Liniennummer { get; set; }
-    string Name { get; set; }
-    List<Haltestelle> Haltestellen { get; set; }
+    public string LinienNummer { get; set; }
 
-    public Buslinie(string name, int liniennummer,  List<Haltestelle> haltestellen)
-    {
-        Name = name;
-        Liniennummer = liniennummer;
-        Haltestellen = haltestellen;
-    }
+    public string Fahrer { get; set; }
+
+    public Haltestelle[] Haltestellen { get; set; }
 }

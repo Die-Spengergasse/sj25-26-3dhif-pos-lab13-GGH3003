@@ -4,12 +4,6 @@ namespace JsonApp.Model;
 
 public class Haltestelle
 {
-    string Name  { get; set; }
-    TimeOnly Zeit { get; set; }
-
-    public Haltestelle(TimeOnly zeit, string name)
-    {
-        Zeit = zeit;
-        Name = name;
-    }
+    public string Name  { get; set; }
+    public string Zeit { get; set; }
 }

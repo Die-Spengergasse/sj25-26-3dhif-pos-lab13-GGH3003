@@ -48,14 +48,25 @@ Console.WriteLine(jsonFromPerson);
 
 */
 
-/*
- 
-string jsonFromFile = File.ReadAllText("Person.json");
-Person pFromFile = JsonSerializer.Deserialize<Person>(jsonFromFile);
-Console.WriteLine(pFromFile);
 
+ 
+string jsonFromFile = File.ReadAllText("busnetz.json");
+Busnetz bFromFile = JsonSerializer.Deserialize<Busnetz>(jsonFromFile);
+foreach (Buslinie b in bFromFile.Buslinien)
+{
+    Console.WriteLine(b.Fahrer);
+    Console.WriteLine(b.LinienNummer);
+    foreach (Haltestelle h in b.Haltestellen)
+    {
+        Console.WriteLine(h.Name);
+        Console.WriteLine(h.Zeit);
+    }
+}
+//Console.WriteLine($"Linie {}, Fahrer: {bFromFile.Fahrer}");
+
+/*
 pFromFile.Name = "SusiNeu";
 string jsonFrom_pFromFile = JsonSerializer.Serialize(pFromFile, new JsonSerializerOptions { WriteIndented = true });
 File.WriteAllText("personNeu.json", jsonFrom_pFromFile);
-
 */
+
