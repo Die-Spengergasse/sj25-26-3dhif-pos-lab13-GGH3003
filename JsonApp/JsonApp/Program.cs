@@ -7,16 +7,7 @@ public class Program
     {
         string jsonFromFile = File.ReadAllText("busnetz.json");
         Busnetz bFromFile = JsonSerializer.Deserialize<Busnetz>(jsonFromFile);
-        foreach (Buslinie b in bFromFile.Buslinien)
-        {
-            Console.WriteLine(b.Fahrer);
-            Console.WriteLine(b.LinienNummer);
-            foreach (Haltestelle h in b.Haltestellen)
-            {
-                Console.WriteLine(h.Name);
-                Console.WriteLine(h.Zeit);
-            }
-        }
+   
 
         Haltestelle h1 = new Haltestelle("Matzleinsdorferplatz","07:00");
         Haltestelle h2 = new Haltestelle("Liesing","07:01");
@@ -28,14 +19,14 @@ public class Program
         hs0.Add(h3);
         hs0.Add(h2);
         List<Haltestelle> hs1 = new List<Haltestelle>();
-        hs0.Add(h1);
-        hs0.Add(h4);
+        hs1.Add(h1);
+        hs1.Add(h4);
         List<Haltestelle> hs2 = new List<Haltestelle>();
-        hs0.Add(h3);
-        hs0.Add(h5);
+        hs2.Add(h3);
+        hs2.Add(h5);
         List<Haltestelle> hs3 = new List<Haltestelle>();
-        hs0.Add(h5);
-        hs0.Add(h2);
+        hs3.Add(h5);
+        hs3.Add(h2);
 
         Buslinie bl0 = new Buslinie("255","Herr Huber",hs0);
         Buslinie bl1 = new Buslinie("14","Herr Mayer",hs1);
@@ -49,14 +40,42 @@ public class Program
         bls.Add(bl1);
         bls.Add(bl2);
         bls.Add(bl3);
-        //Buslinie[] bls = new []{bl0, bl1, bl2, bl3};
 
         Busnetz bn = new Busnetz(bls);
 
         string newJson = JsonSerializer.Serialize(bn, new JsonSerializerOptions{ WriteIndented = true });
         File.WriteAllText("busnetzNeu.json", newJson);
+        
+        outPut(bn);
+    }
+
+    private static void outPut(Busnetz bn)
+    {
+        Console.WriteLine("Busnetz vollständige Übersicht:");
+        Console.WriteLine();
+        foreach (Buslinie bl in bn.Buslinien)
+        {
+            Console.WriteLine($"Linie {bl.LinienNummer} - Fahrer:  {bl.Fahrer}");
+            Console.WriteLine("Haltestellen:");
+            foreach (Haltestelle h in bl.Haltestellen)
+                Console.WriteLine($" - {h.Name} um {h.Zeit}");
+            Console.WriteLine();
+        }
     }
 }
+
+/*
+ *      foreach (Buslinie b in bFromFile.Buslinien)
+        {
+            Console.WriteLine(b.Fahrer);
+            Console.WriteLine(b.LinienNummer);
+            foreach (Haltestelle h in b.Haltestellen)
+            {
+                Console.WriteLine(h.Name);
+                Console.WriteLine(h.Zeit);
+            }
+        }
+ */
 
 /*}
 
