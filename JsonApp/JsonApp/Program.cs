@@ -7,13 +7,13 @@ public class Program
     {
         string jsonFromFile = File.ReadAllText("busnetz.json");
         Busnetz bFromFile = JsonSerializer.Deserialize<Busnetz>(jsonFromFile);
-   
 
-        Haltestelle h1 = new Haltestelle("Matzleinsdorferplatz","07:00");
-        Haltestelle h2 = new Haltestelle("Liesing","07:01");
-        Haltestelle h3 = new Haltestelle("Kaltenleutgeben am Brand","07:02");
-        Haltestelle h4 = new Haltestelle("Stephansplatz","07:03");
-        Haltestelle h5 = new Haltestelle("Moedling","07:04");
+
+        Haltestelle h1 = new Haltestelle("Matzleinsdorferplatz", "07:00");
+        Haltestelle h2 = new Haltestelle("Liesing", "07:01");
+        Haltestelle h3 = new Haltestelle("Kaltenleutgeben am Brand", "07:02");
+        Haltestelle h4 = new Haltestelle("Stephansplatz", "07:03");
+        Haltestelle h5 = new Haltestelle("Moedling", "07:04");
 
         List<Haltestelle> hs0 = new List<Haltestelle>();
         hs0.Add(h3);
@@ -28,13 +28,13 @@ public class Program
         hs3.Add(h5);
         hs3.Add(h2);
 
-        Buslinie bl0 = new Buslinie("255","Herr Huber",hs0);
-        Buslinie bl1 = new Buslinie("14","Herr Mayer",hs1);
-        Buslinie bl2 = new Buslinie("264","Frau Mueller",hs2);
-        Buslinie bl3 = new Buslinie("265","Frau abc",hs3);
+        Buslinie bl0 = new Buslinie("255", "Herr Huber", hs0);
+        Buslinie bl1 = new Buslinie("14", "Herr Mayer", hs1);
+        Buslinie bl2 = new Buslinie("264", "Frau Mueller", hs2);
+        Buslinie bl3 = new Buslinie("265", "Frau abc", hs3);
 
         List<Buslinie> bls = new List<Buslinie>();
-        foreach (Buslinie bl in bFromFile.Buslinien) 
+        foreach (Buslinie bl in bFromFile.Buslinien)
             bls.Add(bl);
         bls.Add(bl0);
         bls.Add(bl1);
@@ -43,10 +43,14 @@ public class Program
 
         Busnetz bn = new Busnetz(bls);
 
-        string newJson = JsonSerializer.Serialize(bn, new JsonSerializerOptions{ WriteIndented = true });
+        string newJson = JsonSerializer.Serialize(bn, new JsonSerializerOptions { WriteIndented = true });
         File.WriteAllText("busnetzNeu.json", newJson);
-        
+
         outPut(bn);
+        string inputString = "Herr Huber";
+        Console.WriteLine($"Haltestellen für {inputString} gefunden:");
+        foreach (Haltestelle h in allHaltestellenForFahrer("Herr Huber", bn))
+            Console.WriteLine(h.Name);
     }
 
     private static void outPut(Busnetz bn)
@@ -61,6 +65,12 @@ public class Program
                 Console.WriteLine($" - {h.Name} um {h.Zeit}");
             Console.WriteLine();
         }
+    }
+
+    private static List<Haltestelle> allHaltestellenForFahrer(string fahrerName, Busnetz bn)
+    {
+        return bn.Buslinien.Where(bl => bl.Fahrer.Equals(fahrerName))
+            .SelectMany<Buslinie, Haltestelle>(bl => bl.Haltestellen).ToList();
     }
 }
 
@@ -124,4 +134,3 @@ pFromFile.Name = "SusiNeu";
 string jsonFrom_pFromFile = JsonSerializer.Serialize(pFromFile, new JsonSerializerOptions { WriteIndented = true });
 File.WriteAllText("personNeu.json", jsonFrom_pFromFile);
 */
-
