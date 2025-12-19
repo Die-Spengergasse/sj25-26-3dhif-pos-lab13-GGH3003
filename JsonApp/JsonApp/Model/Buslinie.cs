@@ -6,13 +6,13 @@ public class Buslinie
 
     public string Fahrer { get; set; }
 
-    public Haltestelle[] Haltestellen { get; set; }
+    public List<Haltestelle> Haltestellen { get; set; }
 
     public Buslinie()
     {
     }
 
-    public Buslinie(string linienNummer, string fahrer, Haltestelle[] haltestelle)
+    public Buslinie(string linienNummer, string fahrer, List<Haltestelle> haltestelle)
     {
         LinienNummer = linienNummer;
         Fahrer = fahrer;

@@ -2,13 +2,13 @@
 
 public class Busnetz
 {
-    public Buslinie[] Buslinien { get; set; }
+    public List<Buslinie> Buslinien { get; set; }
 
     public Busnetz()
     {
     }
 
-    public Busnetz(Buslinie[] buslinien)
+    public Busnetz(List<Buslinie> buslinien)
     {
         Buslinien = buslinien;
     }
